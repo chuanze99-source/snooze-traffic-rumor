@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
-"""The excuse admits the snooze instead of blaming the alarm.
+"""One-line excuse for being late to work.
 
-The punchline is the misplaced confidence: treating rush-hour
-traffic as an unverified rumor, right up until it wasn't.
-
-The grader runs this program and reads /output/entry.txt. For local
-testing, set MAKEFUN_OUTPUT_DIR to a writable directory instead.
+The joke: the snooze button sues the alarm for noise, and traffic
+shows up as a witness for the defense.
 """
 
 import os
 from pathlib import Path
 
-LINE = "My alarm did go off; I just hit snooze with the confidence of a man who thought traffic was a rumor."
+# The entry line: snooze button vs. alarm, traffic as witness.
+LINE = "Sorry I'm late - my snooze button filed a noise complaint against my alarm and traffic testified in its defense."
+MAX_CHARS = 140
 
 
 def main() -> None:
-    # Short enough to deliver while still half asleep.
-    assert 1 <= len(LINE) <= 140
-    assert "\n" not in LINE
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    assert len(LINE) <= MAX_CHARS, f"line is {len(LINE)} chars, limit is {MAX_CHARS}"
+    assert "\n" not in LINE, "entry must be a single line"
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(f"{LINE} ({len(LINE)}/{MAX_CHARS} chars)")
 
 
 if __name__ == "__main__":
